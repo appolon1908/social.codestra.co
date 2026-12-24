@@ -22,7 +22,7 @@ RUN NODE_OPTIONS="--max-old-space-size=6144" pnpm run build
 RUN CI=true pnpm prune --prod \
     && rm -rf node_modules/@temporalio/core-bridge/target /root/.cache /root/.local/share/pnpm/store
 
-FROM debian@sha256:f324c7ff54321e8d9c588493a20244965938ce0aa50bbd1022d38010e9ffc4b1 AS runtime
+FROM debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c AS runtime
 ARG SOURCE_REVISION
 ARG BUILD_VERSION
 ARG BUILD_CREATED
